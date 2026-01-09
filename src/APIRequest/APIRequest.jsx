@@ -4,6 +4,7 @@ const baseURL = "https://e-commerce-jzm6.onrender.com/api/v1"
 
 async function get(URL, headers = null) {
   try {
+    console.log(headers)
     const config = headers ? { headers } : {}
     let res = await axios.get(URL, config);
     if (res.status === 200) {
@@ -73,7 +74,7 @@ export function ProductListBySimilar(CategoryID) {
 export function ProductListByRemark(remark) {
   let URL = baseURL + "/ProductListByRemark/" + remark
 }
-export function ProductListByFilter(FilterData) {
+export function ProductListByFilter(FilterData={}) {
   let URL = baseURL + "/ProductListByFilter"
   return post(URL, FilterData)
   /**
@@ -87,13 +88,15 @@ export function ProductListByFilter(FilterData) {
 // User API
 export function LoginRequest(email) {
   let URL = baseURL + "/LoginRequest/" + email
+  console.log(URL)
   return get(URL)
   /**
    @return 
    */
 }
 export function VerifyLogin(email, otp) {
-  let URL = baseURL + "/VerifyLogin/" + email + otp
+  let URL = baseURL + "/VerifyLogin/" + email + "/" + otp
+  console.log(URL)
   return get(URL)
 }
 export function ReadProfile(token) {

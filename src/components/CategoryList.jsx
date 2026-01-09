@@ -13,7 +13,6 @@ const CategoryList = () => {
     useEffect(() => {
         (async () => {
             let data = await ProductCategoryList();
-            console.log("Fetched data:", data);
             if (data && Array.isArray(data)) {
                 setCategories(data);
             } else if (data && data.data && Array.isArray(data.data)) {
@@ -23,7 +22,7 @@ const CategoryList = () => {
     }, []);
 
     return (
-        <div className="text-center py-8 bg-base-100 text-base-content">
+        <div className="text-center py-15 bg-base-100 text-base-content">
             {!categories[0] ?
                 <>
                     <div className="mb-6 flex justify-center items-center">
@@ -41,9 +40,10 @@ const CategoryList = () => {
                 :
                 <>
                     <div className="mb-6">
-                        <h2 className="text-2xl font-bold">Select Your Category</h2>
+                        <h2 className="text-2xl font-bold mb-4">Select Your Category</h2>
+                        <hr className="h-[2px] border-0 bg-gradient-to-r from-transparent via-gray-700 to-transparent w-1/3 mx-auto" />
                     </div>
-                    <div className="flex flex-wrap justify-center gap-4">
+                    <div className="flex flex-wrap justify-center gap-4 mb-6">
                         {categories.map((category) => (
                             <div
                                 key={category['_id']}

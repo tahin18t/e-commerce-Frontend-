@@ -6,5 +6,5 @@
 }
 
 body{
-  margin-inline: 200px;
+  margin-inline: min(2vw, 100px);
 }

@@ -13,7 +13,6 @@ const BrandList = () => {
     useEffect(() => {
         (async () => {
             let data = await ProductBrandList();
-            console.log("Fetched brands:", data);
             if (data && Array.isArray(data)) {
                 setBrands(data);
             } else if (data && data.data && Array.isArray(data.data)) {
@@ -24,7 +23,7 @@ const BrandList = () => {
 
 
     return (
-        <div className="text-center py-8 bg-base-100 text-base-content min-h-screen">
+        <div className="text-center py-15 bg-base-100 text-base-content ">
             {!brands[0] ?
                 <>
                     <div className="mb-6 flex justify-center items-center">
@@ -42,9 +41,10 @@ const BrandList = () => {
                 :
                 <>
                     <div className="mb-6">
-                        <h2 className="text-2xl font-bold">Select Your Brand</h2>
+                        <h2 className="text-2xl font-bold mb-4">Select Your Brand</h2>
+                        <hr className="h-[2px] border-0 bg-gradient-to-r from-transparent via-gray-700 to-transparent w-1/3 mx-auto" />
                     </div>
-                    <div className="flex flex-wrap justify-center gap-4">
+                    <div className="flex flex-wrap justify-center gap-4 mb-6">
                         {brands.map((brand) => (
                             <div
                                 key={brand['_id']}

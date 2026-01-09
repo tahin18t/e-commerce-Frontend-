@@ -1,9 +1,10 @@
 import React, { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
+import { readCookie, deleteCookie } from "../helper/cookie"
 
 const AppNav = () => {
   const [isProfileOpen, setIsProfileOpen] = useState(false);
-  const [isLogin, setIsLogin] = useState(false)
+  const [token, setToken] = useState(false)
   const [search, setSearch] = useState("")
   const [isDark, setIsDark] = useState(true);
 
@@ -16,13 +17,18 @@ const AppNav = () => {
       document.documentElement.setAttribute('data-theme', 'light');
     }
   }, [isDark]);
+  useEffect(()=>{
+    setToken(readCookie("token"))
+  },[])
 
   const toggleTheme = () => {
     setIsDark(!isDark);
   };
 
   const logout = () => {
-    // Implement logout logic
+    deleteCookie("token")
+    setToken(null)
+    window.location.href = "/";
   }
 
   return (
@@ -37,7 +43,7 @@ const AppNav = () => {
               Profile <span className="ml-1">▼</span>
             </button>
             {isProfileOpen && (
-              isLogin ? 
+              token ? 
               <div className="absolute right-0 mt-2 w-48 bg-base-100 rounded-md shadow-lg z-10 border border-base-300">
                 <Link to="/profile" className="block px-4 py-2 hover:bg-base-200">Profile</Link>
                 <Link to="/history" className="block px-4 py-2 hover:bg-base-200">Purchase History</Link>
