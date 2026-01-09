@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react'
+import toast from 'react-hot-toast';
 import { readCookie } from '../helper/cookie'
 import { ReadProfile, UpdateProfile } from '../APIRequest/APIRequest'
 import { AiOutlineClose, AiOutlineEdit } from 'react-icons/ai'
@@ -6,8 +7,10 @@ import Layout from '../layout/Layout'
 
 const ProfilePage = () => {
   const token = readCookie("token")
+  console.log("Token read from cookie:", token)
   // const token = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6InNoYWhyaWFyQGdtYWlsLmNvbSIsInVzZXJfaWQiOiI2OGJkOWViMjk0NWRiZjhjOTAwMzVlZTgiLCJpYXQiOjE3Njc5NTcyOTksImV4cCI6MTc2ODA0MzY5OX0.x1YHmkJupCE8E2ttKJg3O7EX1NEG7WSYEId7zbRZnko"
   const [user, setUser] = useState(null)
+  const [loading, setLoading] = useState(true)
   const [isEditingUser, setIsEditingUser] = useState(false)
   const [showDeliveryModal, setShowDeliveryModal] = useState(false)
   const [isEditingDelivery, setIsEditingDelivery] = useState(false)
@@ -21,29 +24,31 @@ const ProfilePage = () => {
     }
     (async () => {
       const userData = await ReadProfile(token)
-      console.log("User: " + userData)
-      if (userData && userData.data) {
-        setUser(userData.data)
+      console.log("ReadProfile response:", userData)
+      if (userData && userData.status === 'success') {
+        const profileData = userData.data || {}
+        setUser(profileData)
         setUserForm({
-          cus_name: userData.data.cus_name || '',
-          cus_phone: userData.data.cus_phone || '',
-          cus_fax: userData.data.cus_fax || '',
-          cus_add: userData.data.cus_add || '',
-          cus_city: userData.data.cus_city || '',
-          cus_state: userData.data.cus_state || '',
-          cus_postcode: userData.data.cus_postcode || '',
-          cus_country: userData.data.cus_country || '',
+          cus_name: profileData.cus_name || '',
+          cus_phone: profileData.cus_phone || '',
+          cus_fax: profileData.cus_fax || '',
+          cus_add: profileData.cus_add || '',
+          cus_city: profileData.cus_city || '',
+          cus_state: profileData.cus_state || '',
+          cus_postcode: profileData.cus_postcode || '',
+          cus_country: profileData.cus_country || '',
         })
         setDeliveryForm({
-          ship_name: userData.data.ship_name || '',
-          ship_phone: userData.data.ship_phone || '',
-          ship_add: userData.data.ship_add || '',
-          ship_city: userData.data.ship_city || '',
-          ship_state: userData.data.ship_state || '',
-          ship_postcode: userData.data.ship_postcode || '',
-          ship_country: userData.data.ship_country || '',
+          ship_name: profileData.ship_name || '',
+          ship_phone: profileData.ship_phone || '',
+          ship_add: profileData.ship_add || '',
+          ship_city: profileData.ship_city || '',
+          ship_state: profileData.ship_state || '',
+          ship_postcode: profileData.ship_postcode || '',
+          ship_country: profileData.ship_country || '',
         })
       }
+      setLoading(false)
     })()
   }, [token])
 
@@ -57,6 +62,9 @@ const ProfilePage = () => {
     if (result) {
       setUser(updatedUser)
       setIsEditingUser(false)
+      toast.success("Profile updated successfully!");
+    } else {
+      toast.error("Failed to update profile");
     }
   }
 
@@ -70,6 +78,9 @@ const ProfilePage = () => {
     if (result) {
       setUser(updatedUser)
       setIsEditingDelivery(false)
+      toast.success("Shipping address updated successfully!");
+    } else {
+      toast.error("Failed to update shipping address");
     }
   }
 
@@ -82,7 +93,7 @@ const ProfilePage = () => {
   }
 
   if (!token) return <div>Please login to view your profile.</div>
-  if (!user) return <div>Loading...</div>
+  if (loading) return <div>Loading...</div>
 
   return (
     <Layout>

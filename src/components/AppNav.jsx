@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
+import toast from 'react-hot-toast';
 import { readCookie, deleteCookie } from "../helper/cookie"
 
 const AppNav = () => {
@@ -28,6 +29,7 @@ const AppNav = () => {
   const logout = () => {
     deleteCookie("token")
     setToken(null)
+    toast.success("Logged out successfully!");
     window.location.href = "/";
   }
 
@@ -38,6 +40,7 @@ const AppNav = () => {
         <div className="hidden md:flex space-x-4 items-center">
           <Link to="/" className="hover:text-gray-300 dark:hover:text-gray-300">Home</Link>
           <Link to="/cart" className="hover:text-gray-300 dark:hover:text-gray-300">Cart</Link>
+          <Link to="/wish" className="hover:text-gray-300 dark:hover:text-gray-300">Wish</Link>
           <div className="relative">
             <button onClick={() => setIsProfileOpen(!isProfileOpen)} className="hover:text-gray-300 dark:hover:text-gray-300 flex items-center">
               Profile <span className="ml-1">▼</span>

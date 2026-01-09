@@ -4,6 +4,7 @@ import { NavLink } from "react-router-dom";
 import { FcGoogle } from "react-icons/fc";
 import { FaFacebook } from "react-icons/fa";
 import { useNavigate } from 'react-router-dom';
+import toast from 'react-hot-toast';
 import { LoginRequest, VerifyLogin } from "../APIRequest/APIRequest"
 import {setCookie} from "../helper/cookie"
 
@@ -15,33 +16,34 @@ const LoginPage = () => {
 
   const sendOTP = async () => {
     setOtp("")
-    if (!email) return alert("Enter email first!");
+    if (!email) return toast.error("Enter email first!");
 
     setLoading(true);
     try {
       const res = await LoginRequest(email)
       console.log("Login request Response: " + res)
-      if (res.status === 200) alert("OTP sent successfully!");
+      if (res.status === 200) toast.success("OTP sent successfully!");
     } catch (err) {
-      alert("Failed to send OTP");
+      toast.error("Failed to send OTP");
       console.error(err);
     }
     setLoading(false);
   };
 
   const verifyLogin = async () => {
-    if (!email || !otp) return alert("Fill all fields!");
+    if (!email || !otp) return toast.error("Fill all fields!");
 
     const res = await VerifyLogin(email, otp);
+    console.log("VerifyLogin response:", res);
 
     if (res.status === "success") {
-      alert("Login successful!");
-
+      toast.success("Login successful!");
+      console.log("Token to save:", res.token);
       setCookie("token", res.token, 7)
 
       navigate("/");
     } else {
-      alert("OTP verification failed!");
+      toast.error("OTP verification failed!");
     }
   };
 

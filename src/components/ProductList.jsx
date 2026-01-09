@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react'
 import { useLocation } from "react-router-dom";
 import { Link } from 'react-router-dom';
+import toast from 'react-hot-toast';
 import { ProductCategoryList, ProductBrandList, AddToCart, AddToWishList } from '../APIRequest/APIRequest';
 import { readCookie } from '../helper/cookie';
 
@@ -44,17 +45,36 @@ const ProductList = ({ products }) => {
         return matchesCategory && matchesBrand && matchesRemark && matchesMinPrice && matchesMaxPrice;
     });
 
-    const addToCart = (productID) => {
+    const addToCart = async (productID, title) => {
         if (token) {
-            let res = AddToCart(productID)
+            let product = { productID, qty: 1, color: "", size: "" };
+            let res = await AddToCart(product, token);
             console.log(res)
-        } else alert("Please Login")
-    }
-    const addToWishList = (productID) => {
+            if (res) {
+                toast.success(title + " is added to cart!");
+            } else {
+                toast.error("Failed to add to cart");
+            }
+            console.log(res);
+        } else {
+            toast.error("Please Login");
+        }
+    };
+
+    const addToWishList = async (productID, title) => {
         if (token) {
-            AddToWishList(productID)
-        } else alert("Please Login")
-    }
+            let res = await AddToWishList(productID, token);
+            console.log(res)
+            if (res) {
+                toast.success(title + " is added to wishlist!");
+            } else {
+                toast.error("Failed to add to wishlist");
+            }
+            console.log(res);
+        } else {
+            toast.error("Please Login");
+        }
+    };
 
     return (
         <div className="container mx-auto px-4 bg-base-100 text-base-content min-h-screen">
@@ -117,7 +137,7 @@ const ProductList = ({ products }) => {
                                             onClick={(e) => {
                                                 e.preventDefault();
                                                 e.stopPropagation();
-                                                addToCart(product["_id"]);
+                                                addToCart(product["_id"], product.title);
                                             }}
                                         >
                                             Add to Cart
@@ -128,7 +148,7 @@ const ProductList = ({ products }) => {
                                             onClick={(e) => {
                                                 e.preventDefault();
                                                 e.stopPropagation();
-                                                addToWishList(product["_id"]);
+                                                addToWishList(product["_id"], product.title);
                                             }}
                                         >
                                             Add to Wish List
